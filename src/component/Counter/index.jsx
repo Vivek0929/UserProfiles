@@ -1,20 +1,27 @@
 import "./index.css"
+import { useState } from "react"
 const Counter = () => { 
+  const [count, setCount] = useState(0)
+
   const onIncrement = () => {
-    console.log("Increment Button clicked")
+    // setCount(count + 1)
+    setCount(prevCount => prevCount + 1)
+    // console.log("Increment Button clicked")
   }
 
   const onDecrement = () => {
-    console.log("Decrement Button clicked")
+    // setCount(count - 1)
+    setCount(prevCount => prevCount - 1)
+    // console.log("Decrement Button clicked")
   }
 
   return (
     <div className="container">
       <h1 className="heading">Counter</h1>
-      <p className="count">0</p>
+      <p className="count">{count}</p>
       <div>
-        <button type="button" className="button" type="submit" onClick={onIncrement}>Increment</button>
-        <button type="button" className="button" type="submit" onClick={onDecrement}>Decrement</button>
+        <button type="button" className="button" typeof="submit" onClick={onIncrement}>Increment</button>
+        <button type="button" className="button" typeof="submit" onClick={onDecrement}>Decrement</button>
       </div>
     </div>
   )
